@@ -1,9 +1,10 @@
-# 🏠 Airbnb Clone - MERN Stack
+# 🏠 Airbnb Clone - MERN Stack - Niraj-dev-Hub
 
 > A platform to discover and search for hotels, beautiful rooms, houses & unique stays. Built with MERN Stack.
 
 ---
 
+<img width="1920" height="1080" alt="Screenshot from 2026-06-17 18-42-33" src="https://github.com/user-attachments/assets/666c952b-c13d-494c-a2ac-58a3ac1485cf" />
 
 
 ---
