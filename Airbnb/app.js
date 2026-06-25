@@ -38,6 +38,7 @@ async function main() {
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method")); // 
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // View engine setup
 app.engine("ejs", engine);
