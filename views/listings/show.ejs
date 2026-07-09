@@ -6,6 +6,7 @@
     <h3> <b> <%= listing.title %></b></h3> <br><br>
    <div class="card ">
     <img src="<%= listing.image.url%>" class="card-img-top show-img" alt="...">
+<<<<<<< HEAD
     <div class="card-body">
       <p class="card-text"> 
        
@@ -17,6 +18,30 @@
 
    </div>
    </div>
+=======
+
+<br>
+    <div class="card-body">
+      <p class="card-text"> Owned by:
+       <i>  <%= listing.owner.username %>  </i>
+       </p>
+        <p class="card-text"> 
+        <%= listing.description %> 
+        </p>
+         <p class="card-text"> 
+        &#8377; <%= listing.price.toLocaleString('en-IN') %> 
+        </p>
+         <p class="card-text"> 
+
+        <%= listing.location %> 
+        </p>
+         <p class="card-text"> 
+        <%= listing.country%> 
+      </p>
+
+   </div>
+   
+>>>>>>> f66e2df (adding new cloudConfig files)
     
     <!-- <ul>
         <li><%= listing.title %></li>
@@ -35,7 +60,12 @@
             <button type="submit" class="btn btn-danger  offset-4">Delete</button>
         </form>
 </div>
+<<<<<<< HEAD
 <br>
+=======
+<br/> 
+
+>>>>>>> f66e2df (adding new cloudConfig files)
 
 <!--
 <div class="col-8 offset-2">

@@ -17,7 +17,11 @@
         type="text" 
         id="titl" 
         class="form-control" 
+<<<<<<< HEAD
         name="listing[title] "
+=======
+        name="listing[title]"
+>>>>>>> f66e2df (adding new cloudConfig files)
         value="<%= listing.title %>" 
         required
         >
@@ -46,8 +50,13 @@
     id="img" 
     name="listing[image]" 
     class="form-control" 
+<<<<<<< HEAD
     value="<%= listing.image || '' %>"
     placeholder="Enter image URL (leave blank for default)"
+=======
+    value="<%= listing.image && listing.image.url ? listing.image.url : '' %>"
+    placeholder="Enter image URL (leave blank to keep current)"
+>>>>>>> f66e2df (adding new cloudConfig files)
 >
         </div>
 
@@ -86,7 +95,11 @@
         type="text"
          id="loc"
           class="form-control"
+<<<<<<< HEAD
            name="listing[location] " 
+=======
+           name="listing[location]" 
+>>>>>>> f66e2df (adding new cloudConfig files)
            value="<%= listing.location%>"
            required
            >

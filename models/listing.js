@@ -16,7 +16,10 @@ const listingSchema = new Schema({
         },
         validate: {
             validator: function(v) {
+<<<<<<< HEAD
                 // Ensure it has url property
+=======
+>>>>>>> f66e2df (adding new cloudConfig files)
                 return v && typeof v === 'object' && v.url;
             },
             message: 'Image must have a URL'
@@ -29,6 +32,13 @@ const listingSchema = new Schema({
         type:Schema.Types.ObjectId,
         ref:"Review",
     }],
+<<<<<<< HEAD
+=======
+    owner:{
+        type:Schema.Types.ObjectId,
+        ref:"User",
+    },
+>>>>>>> f66e2df (adding new cloudConfig files)
 });
 
 module.exports = mongoose.model("Listing", listingSchema);
