@@ -2,14 +2,16 @@
   "builds": [
     {
       "src": "app.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["views/**", "public/**"]
+      }
     }
   ],
   "routes": [
     {
       "src": "/",
-      "dest": "/listings",
-      "status": 301
+      "dest": "app.js"
     },
     {
       "src": "/(.*)",

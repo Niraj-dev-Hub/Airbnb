@@ -153,3 +153,6 @@ app.set('views', path.join(__dirname, 'views'));
         console.log(`App is listening on port ${port}`);
     });
 })();
+
+
+module.exports = app;
