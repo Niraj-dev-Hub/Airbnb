@@ -1,11 +1,9 @@
-{
-"engines": {
-  "node": "20.20.2"
-}
 
+{
+  "engines": {
+  "node": "20.20.2"
 },
 
-{
   "name": "airbnb",
   "version": "1.0.0",
   "main": "index.js",
