@@ -40,7 +40,7 @@ This project is an Express server using EJS templates and requires a Node host (
 
 Quick deployment checklist:
 
-- Add environment variables in your host dashboard: `ATLAS_URI`, `LOCAL_MONGO` (optional), `SESSION_SECRET`, Cloudinary keys (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET`).
+- Add environment variables in your host dashboard: `ATLAS_URI`, `LOCAL_MONGO` (optional), `SESSION_SECRET`, Cloudinary keys (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`).
 - The app uses `npm start` (added to `package.json`) and honors `process.env.PORT`.
 - A `Procfile` is included for Heroku/Render: `web: node app.js`.
 

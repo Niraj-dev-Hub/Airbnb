@@ -1,22 +1,20 @@
 const cloudinary = require('cloudinary').v2;
-const { CloudinaryStorage } = require('multer-storage-cloudinary');
+const CloudinaryStorage = require('multer-storage-cloudinary');
 const express = require('express');
 const multer = require('multer');
 
-
 // mapping cloudinary config
-
 cloudinary.config({
-    cloud_name: process.env.CLOUD_NAME,
-    api_key: process.env.CLOUD_API_KEY,
-    api_secret: process.env.CLOUD_API_SECRET,
-})
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY || process.env.CLOUD_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET || process.env.CLOUD_API_SECRET,
+});
 
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
+const storage = CloudinaryStorage({
+  cloudinary,
   params: {
     folder: 'wanderlust_DEV',
-    allowedFormat: ["png","jpg","jpeg"], // supports promises as well
+    allowedFormats: ['png','jpg','jpeg'],
   },
 });
 
