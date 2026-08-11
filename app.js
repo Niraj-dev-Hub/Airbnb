@@ -95,7 +95,7 @@ app.set('views', path.join(__dirname, 'views'));
 
     const store = MongoStore.create({
         mongoUrl: activeDb,
-        crypto: { secret: 'mysupersecretcode' },
+        crypto: { secret: process.env.SESSION_SECRET },
         touchAfter: 24 * 60 * 60,
     });
 
@@ -105,7 +105,7 @@ app.set('views', path.join(__dirname, 'views'));
 
     const sessionOption = {
         store,
-        secret: 'mysupersecretcode',
+        secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: true,
         cookie: {
