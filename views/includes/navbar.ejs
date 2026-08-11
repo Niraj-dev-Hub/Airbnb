@@ -1,3 +1,34 @@
+<style>
+  .btn-search{
+    background-color: #FF385C;
+    color: white;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .btn-search:hover{
+    background-color: #ff3b70;
+    color: white;
+  }
+
+  .btn-search i{
+    display: inline-block;
+    margin-right: 0;
+  }
+
+  .srch-inp{
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    width: 200px;
+  }
+
+</style>
+
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
     <a class="navbar-brand" href="/"> <i class="fa-regular fa-compass"></i> </a>
@@ -7,32 +38,38 @@
       data-bs-target="#navbarNavAltMarkup" 
       <span class="navbar-toggler-icon"></span>
     </button>
-<<<<<<< HEAD
-=======
 
->>>>>>> f66e2df (adding new cloudConfig files)
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link " href="/">Home</a>
-        <a class="nav-link" href="/listings">AllListing</a>
-        <a class="nav-link" href="/listings/new">New Listing</a>
+        <a class="nav-link" href="/listings">Explore</a>
        
       </div>
-<<<<<<< HEAD
-=======
+
+      <div class="navbar-nav ms-auto ">
+
+        <form class="d-flex" role="search">
+
+          <input class="form-control me-2  srch-inp" type="search" placeholder="Search">
+          <button class="btn btn-search" type="submit"> 
+            <i class="fa-solid fa-magnifying-glass">  </i> Search
+        </button>
+        </form>
+
+      </div>
 
       <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+
 
         <% if(!currUser) { %>
-        <a class="nav-link " href="/signup">Sing Up</a>
-        <a class="nav-link" href="/login">Log In</a>
+        <a class="nav-link " href="/signup"> <b>Sing Up</b></a>
+        <a class="nav-link" href="/login"><b> Log In</b></a>
 
         <% } %>
          <% if(currUser) { %>
         <a class="nav-link" href="/logout">Log Out</a>
         <% } %>
       </div>
->>>>>>> f66e2df (adding new cloudConfig files)
     </div>
   </div>
 </nav>

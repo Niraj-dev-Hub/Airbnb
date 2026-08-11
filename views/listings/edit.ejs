@@ -1,115 +1,102 @@
 <% layout("/layouts/boilerplate") -%>
-   
+
 <div class="row mt-3">
-    <div class="col-8 offset-2">
-         <h3>Edit Your listings</h3>
+  <div class="col-8 offset-2">
+    <h3>Edit Your listings</h3>
 
-     <form 
-     method="POST" 
-     action="/listings/<%= listing._id %>?_method=PUT" 
-     class="needs-validation" 
-      novalidate>
-
-         <div class="mb-3">
-
-         <label for="titl" class="form-label">Tittle:</label>
-        <input 
-        type="text" 
-        id="titl" 
-        class="form-control" 
-<<<<<<< HEAD
-        name="listing[title] "
-=======
-        name="listing[title]"
->>>>>>> f66e2df (adding new cloudConfig files)
-        value="<%= listing.title %>" 
-        required
-        >
-         <div class="invalid-feedback">Tittle should be valid!</div>
-         <div class="valid-feedback">Awesome tittle!</div>
-
-
-    </div>
-
-         <div class="mb-3">
-        <label for="descp"  class="form-label">Descriprion:</label>
-    <textarea 
-        name="listing[description]" 
-        class="form-control" 
-        id="descp" required>
-        <%= listing.description %>
-    </textarea>
-         <div class="invalid-feedback">Please Enter Short Description</div>
-
-    </div>
-
-         <div class="mb-3">
-        <label for="img" class="form-label">Image URL:</label>
-     <input 
-    type="text" 
-    id="img" 
-    name="listing[image]" 
-    class="form-control" 
-<<<<<<< HEAD
-    value="<%= listing.image || '' %>"
-    placeholder="Enter image URL (leave blank for default)"
-=======
-    value="<%= listing.image && listing.image.url ? listing.image.url : '' %>"
-    placeholder="Enter image URL (leave blank to keep current)"
->>>>>>> f66e2df (adding new cloudConfig files)
->
-        </div>
-
-        <div class="row">
-         <div class="mb-3 col-md-4">
-         <label for="price"  class="form-label">Price:</label>
-        <input 
-         id="price" 
-         class="form-control"
-          name="listing[price]" 
-          value="<%= listing.price %>"
-          required
-          >
-        <div class="invalid-feedback">Price Should Be Valid</div>
-
-    </div>
-       
-        <div class="mb-3 col-md-8">
-         <label for="cont"  class="form-label">country:</label>
+    <form
+      method="POST"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      class="needs-validation"
+      enctype="multipart/form-data"
+      novalidate
+    >
+      <div class="mb-3">
+        <label for="titl" class="form-label">Tittle:</label>
         <input
-         type="text" 
-         class="form-control"
-          name="listing[country]"
-           value="<%= listing.country %>"
-           required
-           >
-          <div class="invalid-feedback">Country Should Be Valid!</div>
-         
+          type="text"
+          id="titl"
+          class="form-control"
+          name="listing[title]"
+          value="<%= listing.title %>"
+          required
+        />
+        <div class="invalid-feedback">Tittle should be valid!</div>
+        <div class="valid-feedback">Awesome tittle!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="descp" class="form-label">Descriprion:</label>
+        <textarea
+          name="listing[description]"
+          class="form-control"
+          id="descp"
+          required
+        >
+        <%= listing.description %>
+    </textarea
+        >
+        <div class="invalid-feedback">Please Enter Short Description</div>
+      </div>
+
+       <div class="mb-3">
+        <img src="<%= originalImage %> "
+         alt="<%= listing.image.filename %>"
+         class="img-thumbnail"
+         style="width: 300px; height: 200px;">
+      </div>
+
+      <div class="mb-3">
+        <label for="img" class="form-label">Upload New Image :</label>
+        <input
+          type="file"
+          id="img"
+          name="listing[image]"
+          class="form-control"
+          placeholder=""
+        />
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price:</label>
+          <input
+            id="price"
+            class="form-control"
+            name="listing[price]"
+            value="<%= listing.price %>"
+            required
+          />
+          <div class="invalid-feedback">Price Should Be Valid</div>
         </div>
 
-    </div>
+        <div class="mb-3 col-md-8">
+          <label for="cont" class="form-label">country:</label>
+          <input
+            type="text"
+            class="form-control"
+            name="listing[country]"
+            value="<%= listing.country %>"
+            required
+          />
+          <div class="invalid-feedback">Country Should Be Valid!</div>
+        </div>
+      </div>
 
-         <div class="mb-3">
-         <label for="loc"  class="form-label">Location:</label>
-        <input 
-        type="text"
-         id="loc"
+      <div class="mb-3">
+        <label for="loc" class="form-label">Location:</label>
+        <input
+          type="text"
+          id="loc"
           class="form-control"
-<<<<<<< HEAD
-           name="listing[location] " 
-=======
-           name="listing[location]" 
->>>>>>> f66e2df (adding new cloudConfig files)
-           value="<%= listing.location%>"
-           required
-           >
-         <div class="invalid-feedback">Location Should Be Valid</div>
+          name="listing[location]"
+          value="<%= listing.location%>"
+          required
+        />
+        <div class="invalid-feedback">Location Should Be Valid</div>
+      </div>
 
-    </div>
-       
-
-        <button type="submit" class="edit-btn mt-3">Edit</button>
+      <button type="submit" class="edit-btn mt-3">Edit</button>
     </form>
-    </div>
-    </div>
-    
+  </div>
+</div>

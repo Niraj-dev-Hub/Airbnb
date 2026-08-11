@@ -30,26 +30,37 @@ module.exports.post = async (req, res) => {
   const formData = req.body.listing;
   const listingData = {
     ...formData,
-    image: {
-      filename: req.file ? req.file.filename : "default.jpg",
-      url: req.file ? `/uploads/${req.file.filename}` : "",
-    },
+    image: req.file
+      ? {
+          filename: req.file.filename,
+          url: req.file.path,
+        }
+      : undefined,
   };
 
-  if (!listingData.image.url || listingData.image.url.trim() === "") {
+  if (
+    !listingData.image ||
+    !listingData.image.url ||
+    listingData.image.url.trim() === ""
+  ) {
     delete listingData.image;
   }
-  let url = req.file.path;
+  if (req.file) {
+    console.log(req.file.path, "..", req.file.filename);
+  }
+
   let filename = req.file.filename;
-  console.log(url, "..", filename);
+  let url = req.file.path;
 
   const newListing = new Listing(listingData);
   newListing.owner = req.user._id;
+  newListing.image = { url, filename };
   await newListing.save();
   req.flash("success", "New listing created!");
   res.redirect("/listings");
 };
 
+// edit route
 module.exports.editRoute = async (req, res) => {
   let { id } = req.params;
   const listing = await Listing.findById(id);
@@ -58,7 +69,10 @@ module.exports.editRoute = async (req, res) => {
     req.flash("error", "Listing doesnot exist!");
     res.redirect("/listings");
   }
-  res.render("listings/edit.ejs", { listing });
+
+  let originalImage = listing.image.url;
+  originalImage = originalImage.replace("/upload", "/upload/w_300,h_200,c_fill,g_auto");
+  res.render("listings/edit.ejs", { listing , originalImage});
 };
 
 // for updation
@@ -92,7 +106,14 @@ module.exports.updateRoute = async (req, res) => {
       };
     }
 
+    if (req.file) {
+      let filename = req.file.filename;
+      let url = req.file.path;
+      listing.image = { url, filename };
+    }
+
     await listing.save();
+
     req.flash("success", "Listing updated!");
 
     res.redirect(`/listings/${id}`);

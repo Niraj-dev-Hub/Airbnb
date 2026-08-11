@@ -18,12 +18,9 @@ async function main() {
 
 const initDB = async () => {
   await Listing.deleteMany({});
-<<<<<<< HEAD
-=======
     initData.data= initData.data.map((obj)=>({
       ...obj,owner:"6a38c6091fb98abc70b3828c",
     }));
->>>>>>> f66e2df (adding new cloudConfig files)
   await Listing.insertMany(initData.data);
   console.log("data was initialized");
 };
