@@ -89,13 +89,14 @@ app.set('views', path.join(__dirname, 'views'));
             res.status(statusCode).send('Error: ' + message);
         });
 
-        app.listen(8080, () => console.log('App is listening on port 8080'));
+        const port = process.env.PORT || 8080;
+        app.listen(port, () => console.log(`App is listening on port ${port}`));
         return;
     }
 
     const store = MongoStore.create({
         mongoUrl: activeDb,
-        crypto: { secret: process.env.SESSION_SECRET },
+        crypto: { secret: process.env.SESSION_SECRET || 'mysupersecretcode' },
         touchAfter: 24 * 60 * 60,
     });
 
@@ -105,7 +106,7 @@ app.set('views', path.join(__dirname, 'views'));
 
     const sessionOption = {
         store,
-        secret: process.env.SESSION_SECRET,
+        secret: process.env.SESSION_SECRET || 'mysupersecretcode',
         resave: false,
         saveUninitialized: true,
         cookie: {
@@ -147,7 +148,8 @@ app.set('views', path.join(__dirname, 'views'));
     });
 
     // start server after DB + session are ready
-    app.listen(8080, () => {
-        console.log('App is listening on port 8080');
+    const port = process.env.PORT || 8080;
+    app.listen(port, () => {
+        console.log(`App is listening on port ${port}`);
     });
 })();

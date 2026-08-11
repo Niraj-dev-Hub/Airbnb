@@ -34,3 +34,21 @@
 
 ---
 
+## Deployment
+
+This project is an Express server using EJS templates and requires a Node host (Render, Heroku, Railway, DigitalOcean). Vercel requires refactoring to serverless functions.
+
+Quick deployment checklist:
+
+- Add environment variables in your host dashboard: `ATLAS_URI`, `LOCAL_MONGO` (optional), `SESSION_SECRET`, Cloudinary keys (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET`).
+- The app uses `npm start` (added to `package.json`) and honors `process.env.PORT`.
+- A `Procfile` is included for Heroku/Render: `web: node app.js`.
+
+To deploy to Render/Heroku:
+
+1. Push repo to GitHub.
+2. Create a new Web Service on Render or an App on Heroku and link the repo.
+3. Set environment variables in the service settings.
+4. Deploy — the platform will run `npm start`.
+
+
