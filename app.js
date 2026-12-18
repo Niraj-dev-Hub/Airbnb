@@ -9,6 +9,7 @@ const engine = require('ejs-mate');
 const path = require('path');
 const Listing = require('./models/listing.js');
 const app = express();
+app.set('trust proxy', 1);
 const methodOverride = require('method-override');
 const wrapAsync = require('./utils/wrapAsync.js');
 const ExpressError = require('./utils/expressErr.js');
@@ -29,6 +30,10 @@ const atlasUrl = process.env.ATLAS_URI;
 const localUrl = process.env.LOCAL_MONGO || 'mongodb://127.0.0.1:27017/airbnb';
 
 async function connectWithFallback() {
+    if (process.env.NODE_ENV === 'production' && !atlasUrl) {
+        throw new Error('ATLAS_URI is required in production');
+    }
+
     if (atlasUrl) {
         try {
             await mongoose.connect(atlasUrl);
@@ -67,6 +72,10 @@ app.set('views', path.join(__dirname, 'views'));
         activeDb = await connectWithFallback();
     } catch (e) {
         console.error('Database initialization failed — server will still run but DB features will not work.');
+        if (process.env.NODE_ENV === 'production') {
+            console.error('Production database initialization failed. Set ATLAS_URI and restart the service.');
+            process.exit(1);
+        }
         // start server anyway without sessions
         app.use((req, res, next) => {
             res.locals.success = [];
@@ -111,9 +120,9 @@ app.set('views', path.join(__dirname, 'views'));
         resave: false,
         saveUninitialized: true,
         cookie: {
-            expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
             maxAge: 7 * 24 * 60 * 60 * 1000,
             httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
         },
     };
 

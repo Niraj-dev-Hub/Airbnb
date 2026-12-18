@@ -26,10 +26,14 @@ module.exports.saveRedirectUrl =(req, res, next)=>{
 
 module.exports.isOwner = async (req,res, next)=>{
   let { id } = req.params;
-        //  const formData = req.body.listing;
-         let listing = await Listing.findById(id);
-  
-         if(!listing.owner.equals(res.locals.currUser._id)){
+        let listing = await Listing.findById(id);
+
+        if(!listing){
+         req.flash("error", "Listing doesnot exist!");
+         return res.redirect("/listings");
+        }
+
+        if(!listing.owner || !listing.owner.equals(res.locals.currUser._id)){
           req.flash("error", "you are not the owner of this listing");
           return res.redirect(`/listings/${id}`);
   

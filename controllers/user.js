@@ -8,7 +8,7 @@ module.exports.renderSignup =(req, res) => {
 };
 
 // signup 
-module.exports.post= async (req, res) => {
+module.exports.post= async (req, res, next) => {
     try {
       let { username, email, password } = req.body;
       const newUser = new User({ email, username });

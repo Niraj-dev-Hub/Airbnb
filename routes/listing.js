@@ -29,7 +29,7 @@ router.route("/")
 
   // router.route for :id
     router.route("/:id")
-     .get(isLoggedIn, wrapAsync(listingController.showRoutes))  // show routes
+   .get(wrapAsync(listingController.showRoutes))  // show routes
      .put(
         isLoggedIn,
         isOwner,

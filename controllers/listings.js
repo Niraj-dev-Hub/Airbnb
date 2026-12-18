@@ -16,9 +16,9 @@ module.exports.showRoutes = async (req, res) => {
   const listing = await Listing.findById(id).populate("owner");
   if (!listing) {
     req.flash("error", "Listing doesnot exist!");
-    res.redirect("/listings");
+    return res.redirect("/listings");
   }
-  res.render("listings/show.ejs", { listing });
+  return res.render("listings/show.ejs", { listing });
 };
 
 // post
@@ -55,7 +55,7 @@ module.exports.editRoute = async (req, res) => {
 
   if (!listing) {
     req.flash("error", "Listing doesnot exist!");
-    res.redirect("/listings");
+    return res.redirect("/listings");
   }
 
   let originalImage = listing.image.url;

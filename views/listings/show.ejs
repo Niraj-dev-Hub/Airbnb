@@ -10,7 +10,7 @@
 <br>
     <div class="card-body">
       <p class="card-text"> Owned by:
-       <i>  <%= listing.owner.username %>  </i>
+       <i>  <%= listing.owner ? listing.owner.username : 'Unknown owner' %>  </i>
        </p>
         <p class="card-text"> 
         <%= listing.description %> 
