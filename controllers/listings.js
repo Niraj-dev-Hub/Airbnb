@@ -28,33 +28,21 @@ module.exports.post = async (req, res) => {
   }
 
   const formData = req.body.listing;
-  const listingData = {
-    ...formData,
-    image: req.file
-      ? {
-          filename: req.file.filename,
-          url: req.file.path,
-        }
-      : undefined,
-  };
+  const listingData = { ...formData };
 
-  if (
-    !listingData.image ||
-    !listingData.image.url ||
-    listingData.image.url.trim() === ""
-  ) {
-    delete listingData.image;
-  }
   if (req.file) {
-    console.log(req.file.path, "..", req.file.filename);
-  }
+    const imageUrl = req.file.path || req.file.secure_url || req.file.url;
+    const imageFilename =
+      req.file.filename || req.file.public_id || req.file.originalname;
 
-  let filename = req.file.filename;
-  let url = req.file.path;
+    listingData.image = {
+      filename: imageFilename,
+      url: imageUrl,
+    };
+  }
 
   const newListing = new Listing(listingData);
   newListing.owner = req.user._id;
-  newListing.image = { url, filename };
   await newListing.save();
   req.flash("success", "New listing created!");
   res.redirect("/listings");
