@@ -76,6 +76,7 @@ app.set('views', path.join(__dirname, 'views'));
         });
 
         // minimal routes so the server can respond
+        app.get('/', (req, res) => res.redirect('/listings'));
         app.use('/listings', listingRouter);
         app.use('/', userRouter);
 
@@ -134,6 +135,7 @@ app.set('views', path.join(__dirname, 'views'));
     });
 
     // Routes
+    app.get('/', (req, res) => res.redirect('/listings'));
     app.use('/listings', listingRouter);
     app.use('/', userRouter);
 
